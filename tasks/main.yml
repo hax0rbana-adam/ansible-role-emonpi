@@ -1,0 +1,46 @@
+- name: Installing dependencies
+  ansible.builtin.package:
+    name: libmosquitto-dev
+
+- name: Cloning git repo for php-mosquitto plugin
+  ansible.builtin.git:
+    repo: https://github.com/ryco-dev/php-mosquitto
+    dest: php-mosquitto
+    version: "0.5.2"
+
+- name: Running phpize
+  ansible.builtin.command:
+    cmd: phpize
+    chdir: php-mosquitto
+    creates: php-mosquitto/configure
+
+- name: Running ./configure
+  ansible.builtin.command:
+    cmd: ./configure
+    chdir: php-mosquitto
+    creates: php-mosquitto/config.log
+
+- name: Running make
+  ansible.builtin.command:
+    cmd: ./configure
+    chdir: php-mosquitto
+    creates: php-mosquitto/modules/mosquitto.so
+
+- name: Determining directory for php extensions
+  ansible.builtin.command:
+    cmd: php -i | grep extension_dir | sed 's/.*=> *//g'
+  changed_when: false
+  register: php_ext
+
+- name: Installing compiled extension
+  ansible.builtin.copy:
+    src: php-mosquitto/modules/mosquitto.so
+    dest: "{{ php_ext.stdout }}"
+    remote_src: true
+    mode: "0644"
+
+- name: Enabling mosquitto module in PHP config
+  ansible.builtin.lineinfile:
+    line: extension=mosquitto
+    path: /etc/php/8.6/cli/php.ini
+  notify: Restart emoncms_mqtt

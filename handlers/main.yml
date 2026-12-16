@@ -1,0 +1,4 @@
+- name: Restart emoncms_mqtt
+  ansible.builtin.systemd_service:
+    name: emoncms_mqtt.service
+    state: restarted
