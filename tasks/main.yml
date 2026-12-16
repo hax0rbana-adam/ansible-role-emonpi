@@ -50,6 +50,7 @@
   ansible.builtin.file:
     path: /var/log/emonhub
     mode: "0755"
+  notify: Restart logrotate
 
 # Same permissions check fails on the logrotate configuration files
 - name: Fixing permissions on logrotate configuration files
@@ -57,3 +58,4 @@
     path: "{{ item }}"
     mode: "0644"
   loop: "{{ emonpi_filelist }}"
+  notify: Restart logrotate
