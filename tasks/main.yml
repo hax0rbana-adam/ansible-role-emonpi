@@ -12,22 +12,22 @@
   ansible.builtin.command:
     cmd: phpize
     chdir: php-mosquitto
-    creates: php-mosquitto/configure
+    creates: configure
 
 - name: Running ./configure
   ansible.builtin.command:
     cmd: ./configure
     chdir: php-mosquitto
-    creates: php-mosquitto/config.log
+    creates: config.log
 
 - name: Running make
   ansible.builtin.command:
     cmd: ./configure
     chdir: php-mosquitto
-    creates: php-mosquitto/modules/mosquitto.so
+    creates: modules/mosquitto.so
 
 - name: Determining directory for php extensions
-  ansible.builtin.command:
+  ansible.builtin.shell:
     cmd: php -i | grep extension_dir | sed 's/.*=> *//g'
   changed_when: false
   register: php_ext
