@@ -28,7 +28,7 @@
 
 - name: Determining directory for php extensions
   ansible.builtin.shell:
-    cmd: php -i | grep extension_dir | sed 's/.*=> *//g'
+    cmd: set -o pipefail && php -i | grep extension_dir | sed 's/.*=> *//g'
   changed_when: false
   register: php_ext
 
