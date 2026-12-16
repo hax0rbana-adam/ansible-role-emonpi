@@ -44,3 +44,16 @@
     line: extension=mosquitto
     path: /etc/php/8.6/cli/php.ini
   notify: Restart emoncms_mqtt
+
+# logrotate.service refuses to process things that are group/world writable
+- name: Fixing permissions on emonhub log directory
+  ansible.builtin.file:
+    path: /var/log/emonhub
+    mode: "0755"
+
+# Same permissions check fails on the logrotate configuration files
+- name: Fixing permissions on logrotate configuration files
+  ansible.builtin.file:
+    path: "{{ item }}"
+    mode: "0644"
+  loop: "{{ emonpi_filelist }}"

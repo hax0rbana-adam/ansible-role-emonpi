@@ -1,0 +1,6 @@
+# List of files which need their permissions set to 644
+emonpi_filelist:
+  - /opt/openenergymonitor/EmonScripts/defaults/etc/logrotate.d/00_defaults
+  - /opt/openenergymonitor/EmonScripts/defaults/etc/logrotate.d/emoncms
+  - /opt/openenergymonitor/EmonScripts/defaults/etc/logrotate.d/emonhub
+  - /opt/openenergymonitor/EmonScripts/defaults/etc/logrotate.d/logrotate
